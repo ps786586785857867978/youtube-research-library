@@ -1,0 +1,17 @@
+:root {
+  --canvas: #f8f7f3;
+  --sidebar: #f0efe9;
+  --surface: #fffefa;
+  --ink: #223b38;
+  --ink-soft: #445953;
+  --muted: #6d756d;
+  --line: #dedfd5;
+  --accent: #315a49;
+  --accent-hover: #254637;
+  --accent-soft: #e7eee4;
+  --selected: #e1e6db;
+  --cover: #e8ebdd;
+  --green: #587d53;
+  --focus: #427ab2;
+  --warning: #8b5a18;
+}

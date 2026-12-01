@@ -1,0 +1,80 @@
+{
+  "name": "youtube-research-library",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A free, English-only macOS research library for source-linked speaking notes.",
+  "type": "module",
+  "main": "out/main/index.js",
+  "author": "YouTube Research Library contributors",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ps786586785857867978/youtube-research-library.git"
+  },
+  "scripts": {
+    "dev": "electron-vite dev",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "npm run typecheck && electron-vite build",
+    "preview": "electron-vite preview",
+    "check": "npm run typecheck && npm test && electron-vite build",
+    "package:mac": "npm run build && electron-builder --mac dir --arm64 --x64",
+    "dist:mac": "npm run build && electron-builder --mac dmg --arm64 --x64",
+    "setup:electron": "install-electron"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.120.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "5.2.0",
+    "electron": "45.5.0",
+    "electron-builder": "26.18.0",
+    "electron-vite": "5.0.0",
+    "typescript": "7.0.2",
+    "vite": "7.3.8",
+    "vitest": "5.1.2"
+  },
+  "engines": {
+    "node": ">=26.0.0 <27"
+  },
+  "overrides": {
+    "minimatch@>=7.0.0 <11.0.1": "11.0.10"
+  },
+  "build": {
+    "appId": "org.youtuberesearch.library",
+    "productName": "YouTube Research Library",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "out/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "mac": {
+      "category": "public.app-category.productivity",
+      "hardenedRuntime": true,
+      "identity": null,
+      "minimumSystemVersion": "13.0.0",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ]
+    },
+    "dmg": {
+      "sign": false
+    },
+    "publish": null,
+    "artifactName": "${productName}-${version}-${arch}.${ext}"
+  }
+}

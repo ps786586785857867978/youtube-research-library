@@ -1,0 +1,52 @@
+{
+  "reviewed": "2026-12-01",
+  "models": [
+    {
+      "id": "Xenova/whisper-base.en",
+      "revision": "95bf40a508535962c6483ead40270b2e32267508",
+      "license": "apache-2.0",
+      "task": "automatic-speech-recognition",
+      "onnx_files": [
+        {
+          "path": "onnx/decoder_model_merged_quantized.onnx",
+          "bytes": 53707027,
+          "sha256": "a25afc5858a20aabb7652cb2d555996ebe10691a69bbdb423d5073d52f060325"
+        },
+        {
+          "path": "onnx/encoder_model_quantized.onnx",
+          "bytes": 23200856,
+          "sha256": "d0d4e59e2842617b39787cece73d7e8f76f99b1697d3386c0e682eca2269f4a1"
+        }
+      ],
+      "status": "evaluation-only; not downloaded or executed"
+    },
+    {
+      "id": "onnx-community/Qwen2.5-0.5B-Instruct",
+      "revision": "22942cb7d7ba4cc81bb4673549ca4d4614469b5e",
+      "license": null,
+      "task": "text-generation",
+      "onnx_files": [
+        {
+          "path": "onnx/model_quantized.onnx",
+          "bytes": 512096557,
+          "sha256": "41834041ab1b29eff9fc592f1a29a1844133aea35832ea9fa91682be13016100"
+        }
+      ],
+      "status": "evaluation-only; not downloaded or executed"
+    },
+    {
+      "id": "HuggingFaceTB/SmolLM2-360M-Instruct",
+      "revision": "a10cc1512eabd3dde888204e902eca88bddb4951",
+      "license": "apache-2.0",
+      "task": "text-generation",
+      "onnx_files": [
+        {
+          "path": "onnx/model_quantized.onnx",
+          "bytes": 364564671,
+          "sha256": "57987a3a24dc34ad2cb5e7e566840ccaece095e35a24ae4fc5b3086c7ddd6918"
+        }
+      ],
+      "status": "preferred generation benchmark candidate; not downloaded or executed"
+    }
+  ]
+}
