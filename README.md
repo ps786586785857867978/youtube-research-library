@@ -1,94 +1,55 @@
 # YouTube Research Library
 
-A free, English-only macOS application for keeping educational YouTube sources and editable speaking notes together.
+A desktop research library that turns educational YouTube videos into concise, editable speaking notes, with references to the relevant moments in the original source.
 
-## Current status
+## Status
 
-This is the working Electron foundation, not the completed assignment. It opens without service accounts, API credentials, or AI model downloads.
+Planning and repository setup. The application is not implemented yet.
 
-Implemented:
+## Planned stack
 
-- Local library with a clearly labelled demonstration project.
-- Individual YouTube source registration with strict URL validation and duplicate prevention.
-- Editable note blocks with protected timestamps and explicit save/unsaved states.
-- Local save/reopen, stale-write detection, atomic writes, and preservation of damaged data for recovery.
-- Native clipboard copy and Markdown export.
-- Native macOS menu, Command-S, and unsaved-change protection on close.
-- Sandboxed interface, context isolation, narrow validated IPC, restricted navigation, and production Content Security Policy.
-- Build configuration for Apple silicon and Intel Macs.
+- Electron for the desktop application and local processing coordination.
+- React and TypeScript for the interface and application code.
+- electron-vite for development and builds.
+- Supabase PostgreSQL for projects, collections, transcripts, notes, revisions, and processing status.
+- GitHub for source control, issues, and assignment submission.
 
-Not connected yet: Supabase authentication/sync, embedded playback, transcript acquisition, local speech recognition, AI note generation, collections, revision history, and trash/restore. Preferences reports these limitations explicitly. Sample transcript text is original demonstration content, not a transcription of a real video.
+Transcript access, speech recognition, and note-generation providers still need to be evaluated. Hosted versus local Supabase is also undecided.
 
-## Run locally
+## Assignment checklist
 
-Prerequisites: macOS, Node.js 26.x, npm, and internet for the initial package/runtime downloads. No paid services, Python, Rust toolchain, Docker, or Apple Developer membership are required to develop this foundation.
+- [ ] Import individual YouTube videos and collections.
+- [ ] Preview source information before processing.
+- [ ] Choose output structure and presentation.
+- [ ] Obtain or generate timestamped transcripts through a supported source-access route.
+- [ ] Generate concise, chronological speaking notes with source references.
+- [ ] Show processing progress, completion, and useful error states.
+- [ ] Review and edit transcripts and notes beside video playback.
+- [ ] Copy and export finished content.
+- [ ] Browse, organize, and reopen saved projects.
+- [ ] Manage preferences and service connections.
+- [ ] Protect edited work with autosave, revisions, and deletion recovery.
 
-```sh
-git clone https://github.com/ps786586785857867978/youtube-research-library.git
-cd youtube-research-library
-npm ci
-npm run setup:electron
-npm run dev
-```
+## First implementation milestone
 
-Dependency installation scripts are disabled in `.npmrc`. `setup:electron` explicitly downloads the pinned Electron runtime using its bundled checksums. The development server is restricted to the loopback interface.
+Process one short video, produce five source-linked notes, verify their timestamps, edit a note, and save and reopen the project. Transcript access must be proven before expanding the interface.
 
-## Check and build
+## Privacy and configuration
 
-```sh
-npm run check
-npm audit
-npm run package:mac
-```
+The public repository contains source code and project documentation. Personal research, credentials, local settings, and generated exports must stay out of version control.
 
-`package:mac` produces separate Apple silicon (`arm64`) and Intel (`x64`) application directories under `release/`. `npm run dist:mac` additionally creates DMG installers. Other users run a packaged application without installing development tools.
+- Do not commit paid-service API keys, Supabase secret/service-role keys, access tokens, or passwords.
+- Do not bundle developer-owned secret keys in a distributed desktop app.
+- Use Supabase authentication and Row Level Security when exposing a hosted personal library.
+- Add an `.env.example` with placeholders once configuration names are established.
+- Commit database migrations and neutral sample data so the setup can be reproduced.
 
-Electron's configured minimum macOS version is 13.0; our actual support claims depend on independent testing. A successful build for another architecture is not evidence that it has run on that hardware. See [validation](docs/VALIDATION.md) for what was actually tested.
+Obsidian integration is not required. Markdown export is planned as a portable way to reuse notes in other tools.
 
-Builds do not use Developer ID signing or notarization. Other Macs may show Gatekeeper warnings or block installation. Warning-free public distribution requires suitable signing access; no paid membership or hosted service is purchased by this project.
+## Development setup
 
-## Architecture and data
+Installation and run instructions will be added when the Electron scaffold is implemented. No application commands are available yet.
 
-```text
-src/main/       macOS lifecycle, validated actions, local storage, export
-src/preload/    small context-isolated bridge
-src/renderer/   React interface and CSS
-src/shared/     shared schemas, types, URL validation, export formatting
-tests/          boundary and persistence checks
-docs/           architecture, security, research, verification records
-```
+## Reuse and attribution
 
-Local drafts live in the app's macOS Application Support directory, outside the source repository. This stage uses explicit Save notes / Command-S; full autosave and revision history are planned. Invalid existing local data is preserved, not silently replaced.
-
-Supabase remains the selected cloud data platform. Its official client is installed, but no project is configured and no research is sent to Supabase. Only publishable configuration may eventually ship; secret/service-role keys must never be embedded in desktop code or builds.
-
-## Free English-only processing
-
-Hugging Face is useful as a source of downloadable models and JavaScript integration examples. Transformers.js can run speech recognition and text generation locally; Hugging Face hosted inference is not used as a free unlimited backend.
-
-See [Hugging Face evaluation](docs/HUGGING_FACE.md) for English model candidates, revision/hash metadata, licensing questions, costs, and feasibility checks. No models are installed or fetched by this application yet.
-
-YouTube transcript/audio acquisition remains a separate unresolved integration. Public playback access does not imply authorization to download captions or audio. The sample workspace is not evidence that arbitrary YouTube transcription works.
-
-## Dependencies and security
-
-Direct application dependencies: React, React DOM, Zod, and Supabase's official client. The rich-text editor and model runtime are deferred until their integration milestones; the foundation uses native text fields. TypeScript, electron-vite/Vite, Vitest, and electron-builder support development and packaging.
-
-The lockfile is committed. A version-scoped `minimatch` override addresses a packaging-tool dependency advisory while retaining older major versions needed by unrelated consumers. Packaging and clean-install checks must be repeated when updating it.
-
-See the [security design and risk register](docs/SECURITY_DESIGN.md). A clean dependency audit is not proof that the application is secure.
-
-## Assignment roadmap
-
-- [x] Local Electron workspace connected to GitHub.
-- [x] Local source registration, editable sample notes, save/reopen, copy, export.
-- [ ] Prove free local English transcription with source timestamps.
-- [ ] Prove chronological note generation with valid source references.
-- [ ] Configure Supabase authentication, ownership policies, and sync safely.
-- [ ] Add source preview, embedded playback, collections, processing progress.
-- [ ] Add transcript editing, autosave, revisions, deletion recovery.
-- [ ] Verify the completed workflow on other supported Macs.
-
-## Attribution and licensing
-
-Application code in this foundation was written for this project. The toolchain follows official electron-vite documentation; model evaluation cites Hugging Face and upstream documentation. Preserve dependency license notices. No project-wide license has been selected yet.
+Existing libraries will be evaluated for maintenance, security, and license requirements. Required notices and attribution will be preserved. A project license has not been selected yet.
