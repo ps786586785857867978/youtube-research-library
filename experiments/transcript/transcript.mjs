@@ -1,5 +1,12 @@
 import { fetchTranscript } from 'youtube-transcript-plus'
 
+function formatTime(totalSeconds) {
+  const minutes = Math.floor(totalSeconds / 60)
+  const seconds = Math.floor(totalSeconds % 60)
+  const twoDigits = String(seconds).padStart(2, '0')
+  return `${minutes}:${twoDigits}`
+}
+
 const link = process.argv[2]
 const { videoDetails, segments } = await fetchTranscript(link, { lang: 'en', videoDetails: true })
 
@@ -7,5 +14,5 @@ console.log(videoDetails.title, 'by', videoDetails.author)
 console.log(segments.length, 'segments')
 
 for (const segment of segments.slice(0, 20)) {
-  console.log(segment.offset, segment.text)
+  console.log(formatTime(segment.offset), segment.text)
 }
